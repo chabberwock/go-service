@@ -244,7 +244,7 @@ func (s *darwinLaunchdService) Start() error {
 	if err != nil {
 		return err
 	}
-	return run("launchctl", "load", confPath)
+	return run("launchctl", "bootstrap", "system", confPath)
 }
 
 func (s *darwinLaunchdService) Stop() error {
@@ -252,7 +252,7 @@ func (s *darwinLaunchdService) Stop() error {
 	if err != nil {
 		return err
 	}
-	return run("launchctl", "unload", confPath)
+	return run("launchctl", "bootout", "system", confPath)
 }
 
 func (s *darwinLaunchdService) Restart() error {
